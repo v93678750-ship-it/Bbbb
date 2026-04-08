@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAX ALARM</title>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000; /* Черный фон для акцента на фото */
+            overflow: hidden;
+        }
+
+        /* ГИГАНТСКАЯ КНОПКА-ФОТО */
+        #play-button {
+            /* Занимает 90% от минимальной стороны экрана */
+            width: 90vw;
+            height: 90vw;
+            max-width: 800px; 
+            max-height: 800px;
+
+            border: 5px solid #fff;
+            border-radius: 50%; /* Округление */
+            
+            /* Вставка фото i.jpeg */
+            background-image: url('i.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.2);
+            
+            transition: transform 0.05s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Эффект при нажатии */
+        #play-button:active {
+            transform: scale(0.95);
+            filter: brightness(1.2);
+        }
+
+        /* Анимация пульсации после активации */
+        .active-alarm {
+            animation: pulse 0.6s infinite alternate;
+            border-color: #ff0000 !important;
+        }
+
+        @keyframes pulse {
+            from { box-shadow: 0 0 20px #ff0000; }
+            to { box-shadow: 0 0 80px #ff0000; }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="play-button"></button>
+
+    <audio id="siren-sound" src="vash-syn-smotrit-sirena.mp3" loop></audio>
+
+    <script>
+        const button = document.getElementById('play-button');
+        const audio = document.getElementById('siren-sound');
+
+        button.addEventListener('click', () => {
+            // Включаем зацикливание программно для надежности
+            audio.loop = true;
+            
+            // Начинаем сначала при каждом клике
+            audio.currentTime = 0;
+            
+            // Пытаемся включить звук
+            audio.play().then(() => {
+                // Добавляем красную пульсацию кнопке
+                button.classList.add('active-alarm');
+            }).catch(error => {
+                alert("Ошибка! Проверь, что файл vash-syn-smotrit-sirena.mp3 лежит рядом с HTML");
+            });
+        });
+    </script>
+
+</body>
+</html>
+
